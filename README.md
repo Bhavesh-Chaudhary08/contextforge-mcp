@@ -81,3 +81,47 @@ Currently under active development.
 ## License
 
 MIT License (planned).
+
+
+
+## Context Optimization
+
+ContextForge can rank context by priority and select relevant items
+within a token budget while preserving protected instructions.
+
+### Python Usage
+
+```python
+from contextforge.core import optimize_context
+
+context = [
+    "Python version is 3.12.",
+    "Never expose API keys.",
+    "Use FastAPI framework.",
+    "Python version is 3.12.",
+]
+
+result = optimize_context(
+    items=context,
+    max_tokens=100,
+    protected_instructions=[
+        "Never expose API keys."
+    ],
+)
+
+print(result["optimized_context"])
+print("Tokens used:", result["used_tokens"])
+print("Budget exceeded:", result["budget_exceeded"])
+print("Remaining tokens:", result["remaining_tokens"])
+```
+
+### Features
+
+- Priority-based context ranking
+- Token-budget-aware context selection
+- Protected instruction preservation
+- Selected and skipped context reporting
+- Budget overflow detection
+
+**Note:** Token counts currently use a lightweight heuristic,
+not an exact model-specific tokenizer.
