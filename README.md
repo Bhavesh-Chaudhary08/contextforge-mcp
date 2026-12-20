@@ -3,93 +3,74 @@
 
 **Intelligent Context Optimization Infrastructure for AI Applications and Agents.**
 
-ContextForge is an open-source context optimization engine designed to help AI developers analyze, organize, prioritize, and compress large context inputs while preserving important information.
+ContextForge is an open-source context optimization engine that helps developers analyze, organize, prioritize, and compress context supplied to AI applications and agents.
 
 ## Features
 
 - Token consumption estimation
 - Duplicate information detection
-- Context relevance ranking
-- Intelligent context compression
+- Context priority analysis
+- Token-budget-aware context optimization
 - Important instruction preservation
-- Compression strategy comparison
-- Before-and-after optimization reports
-
-## Project Goals
-
-ContextForge aims to provide a model-independent context optimization layer that developers can integrate into:
-
-- AI agents
-- MCP-compatible clients
-- Retrieval-Augmented Generation (RAG) pipelines
-- LLM-powered applications
-- Custom AI assistants
+- Context compression reports
+- MCP tools for AI assistants and compatible clients
 
 ## Technology Stack
 
 - Python 3.12+
 - FastMCP
-- FastAPI
 - Pydantic
 - Pytest
 
-## Project Structure
-
-```text
-src/contextforge/
-    core/
-    models/
-    mcp/
-    api/
-
-tests/
-examples/
-docs/
-```
-
 ## Installation
 
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/contextforge-mcp.git
+git clone https://github.com/Bhavesh-Chaudhary08/contextforge-mcp.git
 cd contextforge-mcp
 ```
 
-Create a virtual environment:
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it on Windows:
+### 3. Activate the environment
+
+Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install the project:
+Linux / macOS:
 
 ```bash
+source .venv/bin/activate
+```
+
+### 4. Install ContextForge
+
+```bash
+python -m pip install --upgrade pip
 pip install -e ".[dev]"
 ```
 
-## Project Status
+## Run the MCP Server
 
-Currently under active development.
+Start the local MCP server:
 
-## License
+```bash
+python -m contextforge.mcp.server
+```
 
-MIT License (planned).
+The server uses STDIO transport and can be connected to MCP-compatible clients.
 
+See [Claude Desktop Setup](docs/CLAUDE_DESKTOP.md) for configuration instructions.
 
-
-## Context Optimization
-
-ContextForge can rank context by priority and select relevant items
-within a token budget while preserving protected instructions.
-
-### Python Usage
+## Python Usage
 
 ```python
 from contextforge.core import optimize_context
@@ -104,24 +85,41 @@ context = [
 result = optimize_context(
     items=context,
     max_tokens=100,
-    protected_instructions=[
-        "Never expose API keys."
-    ],
+    protected_instructions=["Never expose API keys."]
 )
 
 print(result["optimized_context"])
 print("Tokens used:", result["used_tokens"])
 print("Budget exceeded:", result["budget_exceeded"])
-print("Remaining tokens:", result["remaining_tokens"])
 ```
 
-### Features
+## Project Structure
 
-- Priority-based context ranking
-- Token-budget-aware context selection
-- Protected instruction preservation
-- Selected and skipped context reporting
-- Budget overflow detection
+```text
+src/contextforge/
+    core/
+    mcp/
+    api/
+    models/
 
-**Note:** Token counts currently use a lightweight heuristic,
-not an exact model-specific tokenizer.
+tests/
+docs/
+examples/
+scripts/
+```
+
+## Documentation
+
+- [Installation Guide](docs/INSTALLATION.md)
+- [Claude Desktop Setup](docs/CLAUDE_DESKTOP.md)
+- [Usage Guide](docs/USAGE.md)
+
+## Important Note
+
+Token estimation currently uses a lightweight heuristic and is not an exact model-specific tokenizer.
+
+ContextForge is currently under active development.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
